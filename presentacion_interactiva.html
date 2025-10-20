@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Presentaciones Efectivas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A single-page, vertical scrolling application with interactive sections. Replaces the linear slide-deck format with a more engaging web experience. The flow is: Hero Header -> Introduction -> Interactive cards for 'Advantages' -> Tabbed interface with visual demos for 'Design Principles' -> Conclusion -> Footer with author details. This structure was chosen to break the passive, linear nature of a presentation, encouraging active exploration of concepts and improving comprehension through interaction. -->
+    <!-- Visualization & Content Choices: Report Info: Core concepts of presentation design -> Goal: Educate & Engage -> Viz/Presentation: Interactive HTML/CSS elements (cards, tabs, visual demos using divs) -> Interaction: Clicks on tabs and hover/click on cards to reveal information and demonstrate principles visually -> Justification: Since there is no quantitative data, interactive components are used instead of charts to make abstract concepts tangible and memorable. This is more effective than a static list. -> Library/Method: Vanilla JavaScript and Tailwind CSS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcfb;
+            color: #333;
+        }
+        .tab-active {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <main class="container mx-auto px-4 py-8 md:py-16">
+
+        <header class="text-center mb-16 md:mb-24">
+            <h1 class="text-4xl md:text-6xl font-bold text-blue-600 mb-4">Presentaciones Efectivas</h1>
+            <p class="text-lg md:text-xl text-stone-600 max-w-3xl mx-auto">Una guía interactiva para comunicar tus ideas con claridad e impacto.</p>
+        </header>
+
+        <section id="concepto" class="mb-16 md:mb-24 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">¿Qué es una presentación digital?</h2>
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-stone-200">
+                <p class="text-center text-stone-700 leading-relaxed md:text-lg">
+                    Es una herramienta diseñada para comunicar ideas de forma <strong class="text-blue-600">visual y estructurada</strong>. Su verdadero poder no está en mostrar grandes cantidades de texto, sino en organizar la información en una secuencia lógica de diapositivas que apoyan la exposición oral y facilitan la comprensión de la audiencia.
+                </p>
+            </div>
+        </section>
+
+        <section id="ventajas" class="mb-16 md:mb-24">
+            <h2 class="text-3xl font-bold text-center mb-12">Ventajas de las Presentaciones Visuales</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card bg-white p-6 rounded-lg shadow-sm border border-stone-200 text-center">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-semibold mb-2">Capturan la atención</h3>
+                    <p class="text-stone-600">Lo visual resulta más atractivo y dinámico, manteniendo a la audiencia conectada con el mensaje.</p>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-sm border border-stone-200 text-center">
+                    <div class="text-4xl mb-4">🧩</div>
+                    <h3 class="text-xl font-semibold mb-2">Simplifican información</h3>
+                    <p class="text-stone-600">Ayudan a desglosar y entender datos y conceptos complejos de manera más sencilla.</p>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-sm border border-stone-200 text-center">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-xl font-semibold mb-2">Mejoran el recuerdo</h3>
+                    <p class="text-stone-600">El público retiene mejor el mensaje clave cuando se apoya con elementos visuales.</p>
+                </div>
+                <div class="card bg-white p-6 rounded-lg shadow-sm border border-stone-200 text-center">
+                    <div class="text-4xl mb-4">🗺️</div>
+                    <h3 class="text-xl font-semibold mb-2">Aportan estructura</h3>
+                    <p class="text-stone-600">Guían tanto al expositor como a la audiencia a través de un recorrido claro y lógico.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="principios" class="mb-16 md:mb-24 max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Principios del Diseño Efectivo</h2>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="w-full md:w-1/3">
+                    <nav id="tabs" class="flex md:flex-col gap-2">
+                        <button data-tab="simplicidad" class="tab-btn w-full text-left p-4 rounded-lg border-b-4 md:border-b-0 md:border-l-4 tab-active">Simplicidad</button>
+                        <button data-tab="contraste" class="tab-btn w-full text-left p-4 rounded-lg border-b-4 md:border-b-0 md:border-l-4 border-transparent">Contraste</button>
+                        <button data-tab="coherencia" class="tab-btn w-full text-left p-4 rounded-lg border-b-4 md:border-b-0 md:border-l-4 border-transparent">Coherencia</button>
+                    </nav>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <div id="tab-content" class="bg-white p-8 rounded-lg shadow-sm border border-stone-200 min-h-[300px]">
+                        <div id="simplicidad-content" class="tab-pane fade-in">
+                            <h3 class="text-2xl font-bold mb-4">Simplicidad: Menos es Más</h3>
+                            <p class="text-stone-700 leading-relaxed">Evita sobrecargar las diapositivas con texto o elementos visuales. Una buena práctica es centrarse en una sola idea principal por diapositiva. El objetivo es que la audiencia te escuche a ti, no que se dedique a leer. Prioriza frases breves y puntos clave que refuercen tu discurso.</p>
+                        </div>
+                        <div id="contraste-content" class="tab-pane hidden fade-in">
+                            <h3 class="text-2xl font-bold mb-4">Contraste: Garantiza la Legibilidad</h3>
+                            <p class="text-stone-700 leading-relaxed mb-6">El contraste entre el texto y el fondo es fundamental. Un buen contraste asegura que tu contenido sea fácil de leer, incluso desde lejos. Ayuda a jerarquizar la información y a dirigir la mirada del espectador.</p>
+                            <div class="flex gap-4">
+                                <div class="w-1/2 p-4 rounded border border-stone-300">
+                                    <h4 class="font-bold text-center mb-2">Mal Contraste</h4>
+                                    <div class="bg-stone-200 p-2 rounded">
+                                        <p class="text-stone-400 text-sm">Este texto es difícil de leer.</p>
+                                    </div>
+                                </div>
+                                <div class="w-1/2 p-4 rounded border border-blue-500 bg-blue-50">
+                                    <h4 class="font-bold text-center mb-2">Buen Contraste</h4>
+                                    <div class="bg-white p-2 rounded">
+                                        <p class="text-black text-sm">Este texto se lee claramente.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="coherencia-content" class="tab-pane hidden fade-in">
+                            <h3 class="text-2xl font-bold mb-4">Coherencia: Crea un Aspecto Profesional</h3>
+                            <p class="text-stone-700 leading-relaxed">Mantener el mismo estilo visual (colores, tipografías, alineaciones) a lo largo de toda la presentación genera una apariencia unificada y profesional. La coherencia evita distracciones y le comunica a la audiencia que el contenido ha sido cuidadosamente preparado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion" class="max-w-4xl mx-auto text-center">
+             <h2 class="text-3xl font-bold text-center mb-8">Reflexión Final</h2>
+            <div class="bg-blue-600 text-white p-8 rounded-lg shadow-lg">
+                <blockquote class="text-xl md:text-2xl leading-relaxed">
+                    "Una presentación efectiva no es un documento, es un apoyo visual. La claridad, la simplicidad y un diseño limpio son las claves para comunicar un mensaje con éxito."
+                </blockquote>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 mt-16 border-t border-stone-200">
+        <p class="text-stone-600">Realizado por: <span class="font-semibold">Rivas José, Rios Yanina</span></p>
+        <p class="text-stone-500">I.E.S. Anexo Villa Quinteros - 20/10/2025</p>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab-btn');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetId = tab.dataset.tab;
+
+                tabs.forEach(t => {
+                    t.classList.remove('tab-active');
+                });
+                tab.classList.add('tab-active');
+
+                tabPanes.forEach(pane => {
+                    if (pane.id === `${targetId}-content`) {
+                        pane.classList.remove('hidden');
+                    } else {
+                        pane.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
